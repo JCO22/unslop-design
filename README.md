@@ -24,6 +24,7 @@ and thumb-reachable auth**—without ever prescribing colors, fonts, or layouts.
 | **Clutter & navigation** | Emoji bullets, cheesy filler text, duplicate *"View all →"* links | Real artwork, calm copy, and one clear path per destination |
 | **Motion & state swaps** | Instant snaps, spinners, hard card unmounts, or over-animated noise | ~200ms interruptible GPU springs, in-place morphs, and skeletons |
 | **Auth & mobile polish** | `Log In / Sign Up` tabs, top inputs, `100vh` clipping, selectable labels | `100dvh` bottom thumb zone, `"Last used"` badge, `theme-color`, `overscroll: contain` |
+| **Glass *(optional)*** | Frosted content cards, stacked glass-on-glass, muddy grey labels | Floating chrome only, specular edge highlight, `reduced-transparency` fallback |
 
 ---
 
@@ -82,7 +83,21 @@ inside sheets, `>=44px` tap targets, and `>=16px` inputs).
 
 ---
 
-### 5. App Store & Launch Showcase *(Optional)*
+### 5. Translucent Materials & Liquid Glass *(Optional — Only If Used)*
+
+Never force glass onto flat, opaque, or textured brands. When a design *does*
+use translucency, restrict blur to floating chrome/controls (`backdrop-filter:
+blur() saturate()`), never stack glass on glass, keep content cards opaque and
+legible underneath, use native SwiftUI Liquid Glass APIs on Apple platforms,
+and automatically switch to solid surfaces under `prefers-reduced-transparency`.
+
+![Real CSS before and after comparison of glassmorphism slop vs floating glass chrome](assets/glass-materials.png)
+
+*See `SKILL.md` Phase 2.9 and Section 13 in [`references/patterns.md`](references/patterns.md).*
+
+---
+
+### 6. App Store & Launch Showcase *(Optional)*
 
 Only when designing store screenshots or promo graphics: swap generic stock
 gradients for your real brand colors, trim paragraphs to 3–6 benefit words,
@@ -98,7 +113,8 @@ dynamically, and run a continuous visual across adjacent frames.
 - [`references/patterns.md`](references/patterns.md) — Copy-pasteable CSS, React
   (`motion/react`), and SwiftUI code snippets (`concentricRadius()`, `OKLCH`
   gradients, `.scroll-fade-x`, `100dvh`, native polish, odometer counter,
-  blurred icon morph, Undo rows, state morph card, thumb-reach Sign-In).
+  blurred icon morph, Undo rows, state morph card, thumb-reach Sign-In,
+  floating glass chrome).
 - [`references/resources.md`](references/resources.md) — Recommended UI/motion
   libraries, craft guides, real-world design galleries, and live-doc lookup
   steps for newer web/iOS APIs.

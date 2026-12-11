@@ -92,6 +92,23 @@ viewport:
    so white studio backgrounds vanish on bright/light surfaces. **Dark-mode
    caveat**: `multiply` darkens or disappears on dark backgrounds—use a true
    transparent PNG/WebP/SVG cutout on dark themes.
+9. **Translucent Materials & Liquid Glass *(Optional — only if your aesthetic uses glass)***:
+   - **Floating chrome only, never content**: Restrict glass to floating nav
+     bars, toolbars, controls, and sheets so content scrolls underneath; never
+     wrap primary content cards in frosted glass, and **never stack glass on
+     top of glass** (legibility collapses).
+   - **Material optics over muddy opacity**: Pair `backdrop-filter: blur(...) saturate(...)`
+     with a light-catching hairline edge and soft scroll-edge fades instead of
+     flat semi-transparent boxes and hard `1px` dividers.
+   - **Legibility over shifting backgrounds**: Avoid low-contrast grey text over
+     translucent surfaces; raise text contrast and weight so labels stay crisp
+     no matter what scrolls behind them.
+   - **Reduced-transparency fallback**: Always pair glass rules with
+     `@media (prefers-reduced-transparency: reduce)` so accessibility mode gets
+     a crisp opaque surface (`backdrop-filter: none`).
+   - **Native Apple glass APIs**: On iOS/macOS, use native SwiftUI Liquid Glass
+     / system materials rather than fake blur rectangles (check Apple's live HIG
+     docs first).
 
 ### 3. Choreograph Motion with Restraint
 
@@ -175,7 +192,10 @@ cards:*
 4. **Touch Hover & Duplicate Chrome Traps**: Attaching hover transforms without
    `@media (hover: hover) and (pointer: fine)`, leaving duplicate *"View all →"*
    links alongside visible tabs, or hard-swapping state cards so layouts jump.
-5. **Guessing New APIs**: Inventing outdated CSS/Motion syntax from memory
+5. **Glass-on-Glass Slop**: Forcing translucent cards everywhere, stacking glass
+   over glass, leaving grey text unreadable over scrolling colors, or omitting
+   the `prefers-reduced-transparency` opaque fallback.
+6. **Guessing New APIs**: Inventing outdated CSS/Motion syntax from memory
    instead of checking `package.json` and the doc sources in [references/resources.md](references/resources.md).
 
 ## Pre-Ship 10-Point Craft Audit

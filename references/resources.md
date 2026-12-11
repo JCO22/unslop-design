@@ -52,6 +52,7 @@ follow this order instead of guessing:
    - MDN View Transitions & CSS `@starting-style` / `interpolate-size`: `https://developer.mozilla.org`
    - Browser support gates: `https://caniuse.com` and `https://web.dev`
    - Apple SwiftUI `contentTransition`, `matchedGeometryEffect`, Metal shaders: `https://developer.apple.com/documentation/swiftui`
+   - Apple HIG Materials & Liquid Glass: `https://developer.apple.com/design/human-interface-guidelines/materials`
 3. **Progressive-enhance newer CSS**: wrap `linear-gradient(in oklch, ...)` or
    View Transitions in `@supports (...)` and provide a clean baseline fallback.
 4. **Verify motion in reduced-motion and touch emulation**: test with

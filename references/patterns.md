@@ -523,3 +523,32 @@ export function StateMorphCard({
   );
 }
 ```
+
+## 13. Floating Glass Chrome & Reduced-Transparency Fallback *(Optional)*
+
+Use translucent surfaces **only** for floating navigation chrome/controls, keep
+primary content cards opaque underneath, raise foreground contrast, and drop
+translucency cleanly when reduced transparency is requested.
+
+```css
+.floating-glass-bar {
+  background: color-mix(in oklch, var(--surface) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid color-mix(in oklch, var(--fg) 14%, transparent);
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Accessibility fallback: crisp solid surface when reduced transparency is on */
+@media (prefers-reduced-transparency: reduce) {
+  .floating-glass-bar {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+```
+
+On iOS/macOS, prefer native SwiftUI Liquid Glass / system material modifiers
+from Apple's live HIG docs rather than manually stacking blur layers.
