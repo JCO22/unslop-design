@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+    </style>
+    <!-- sRGB-style gradient dipping through desaturated grey in the middle -->
+    <linearGradient id="grad-srgb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#8D8B94"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <!-- OKLCH-style gradient staying chroma-rich through violet/rose -->
+    <linearGradient id="grad-oklch" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="35%" stop-color="#8B5CF6"/>
+      <stop offset="68%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <!-- Soft edge fade overlay -->
+    <linearGradient id="edge-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="clip-hard">
+      <rect x="0" y="0" width="212" height="32"/>
+    </clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="419" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+  <text x="28" y="36" class="sans" font-size="16" font-weight="700" fill="#0F172A">2. Optics &amp; Depth — Color Math, Dark Surfaces, Stroke Parity &amp; Edge Masks</text>
+  <text x="28" y="56" class="sans" font-size="12.5" fill="#475569">Fix muddy gradients, invisible dark-mode shadows, mismatched icon weights, and hard scroll cuts.</text>
+
+  <!-- TILE A: GRADIENTS -->
+  <rect x="28" y="74" width="398" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="98" class="sans" font-size="13" font-weight="700" fill="#0F172A">Perceptual Gradients (in oklch)</text>
+
+  <text x="44" y="122" class="sans" font-size="11" font-weight="700" fill="#B91C1C">BEFORE · Default sRGB</text>
+  <text x="258" y="122" class="sans" font-size="11" fill="#64748B">Muddy grey midpoint</text>
+  <rect x="44" y="128" width="366" height="24" rx="8" fill="url(#grad-srgb)"/>
+
+  <text x="44" y="176" class="sans" font-size="11" font-weight="700" fill="#047857">AFTER · linear-gradient(in oklch, ...)</text>
+  <text x="284" y="176" class="sans" font-size="11" fill="#047857">Vivid across span</text>
+  <rect x="44" y="182" width="366" height="24" rx="8" fill="url(#grad-oklch)"/>
+
+  <!-- TILE B: DARK-MODE DEPTH -->
+  <rect x="454" y="74" width="398" height="156" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="470" y="98" class="sans" font-size="13" font-weight="700" fill="#0F172A">Dark-Mode Elevation (Lightness + Hairline)</text>
+
+  <!-- Intentional dark canvas inside tile -->
+  <rect x="470" y="110" width="366" height="106" rx="10" fill="#0B1120"/>
+
+  <!-- Before dark card: blends into background -->
+  <rect x="484" y="138" width="160" height="62" rx="9" fill="#0F172A"/>
+  <text x="484" y="128" class="sans" font-size="10.5" font-weight="700" fill="#FCA5A5">BEFORE · Shadow only</text>
+  <text x="498" y="166" class="sans" font-size="11.5" font-weight="600" fill="#94A3B8">Flat surface</text>
+  <text x="498" y="183" class="sans" font-size="10.5" fill="#64748B">Shadows vanish on dark</text>
+
+  <!-- After dark card: stepped surface + hairline alpha border -->
+  <rect x="662" y="138" width="160" height="62" rx="9" fill="#1E293B" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+  <text x="662" y="128" class="sans" font-size="10.5" font-weight="700" fill="#6EE7B7">AFTER · Lighter + alpha</text>
+  <text x="676" y="166" class="sans" font-size="11.5" font-weight="600" fill="#F8FAFC">Elevated card</text>
+  <text x="676" y="183" class="mono" font-size="10" fill="#94A3B8">color-mix alpha edge</text>
+
+  <!-- TILE C: ICON STROKE PARITY -->
+  <rect x="28" y="246" width="398" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="270" class="sans" font-size="13" font-weight="700" fill="#0F172A">Icon Stroke-Weight Parity</text>
+
+  <!-- Mismatched row -->
+  <rect x="44" y="284" width="366" height="44" rx="9" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <g transform="translate(60, 294)" stroke="#0F172A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 2"/>
+  </g>
+  <text x="94" y="312" class="sans" font-size="16" font-weight="800" fill="#0F172A">Daily Summary</text>
+  <rect x="250" y="295" width="146" height="22" rx="6" fill="#FEE2E2"/>
+  <text x="260" y="310" class="sans" font-size="10.5" font-weight="700" fill="#B91C1C">BEFORE · 1px too thin</text>
+
+  <!-- Matched row -->
+  <rect x="44" y="338" width="366" height="44" rx="9" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <g transform="translate(60, 348)" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3 2"/>
+  </g>
+  <text x="94" y="366" class="sans" font-size="16" font-weight="800" fill="#0F172A">Daily Summary</text>
+  <rect x="250" y="349" width="146" height="22" rx="6" fill="#D1FAE5"/>
+  <text x="260" y="364" class="sans" font-size="10.5" font-weight="700" fill="#047857">AFTER · Matched 2.4px</text>
+
+  <!-- TILE D: EDGE-FADE SCROLL MASK -->
+  <rect x="454" y="246" width="398" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="470" y="270" class="sans" font-size="13" font-weight="700" fill="#0F172A">Horizontal Scroller Edge Mask</text>
+
+  <!-- Before: hard clip -->
+  <text x="470" y="294" class="sans" font-size="10.5" font-weight="700" fill="#B91C1C">BEFORE · Hard rectangular cut</text>
+  <g transform="translate(470, 300)">
+    <g clip-path="url(#clip-hard)">
+      <rect x="0" y="4" width="60" height="24" rx="12" fill="#E2E8F0"/>
+      <text x="14" y="20" class="sans" font-size="11" font-weight="600" fill="#0F172A">Sleep</text>
+      <rect x="68" y="4" width="64" height="24" rx="12" fill="#E2E8F0"/>
+      <text x="82" y="20" class="sans" font-size="11" font-weight="600" fill="#0F172A">Notes</text>
+      <rect x="140" y="4" width="64" height="24" rx="12" fill="#E2E8F0"/>
+      <text x="155" y="20" class="sans" font-size="11" font-weight="600" fill="#0F172A">Trends</text>
+      <rect x="212" y="4" width="64" height="24" rx="12" fill="#E2E8F0"/>
+    </g>
+    <!-- Hard clip border indicator -->
+    <line x1="212" y1="2" x2="212" y2="30" stroke="#DC2626" stroke-width="2"/>
+    <text x="226" y="20" class="sans" font-size="11" fill="#64748B">Abrupt edge chop</text>
+  </g>
+
+  <!-- After: mask fade -->
+  <text x="470" y="348" class="sans" font-size="10.5" font-weight="700" fill="#047857">AFTER · CSS mask-image edge fade</text>
+  <g transform="translate(470, 354)">
+    <rect x="0" y="4" width="60" height="24" rx="12" fill="#E2E8F0"/>
+    <text x="14" y="20" class="sans" font-size="11" font-weight="600" fill="#0F172A">Sleep</text>
+    <rect x="68" y="4" width="64" height="24" rx="12" fill="#E2E8F0"/>
+    <text x="82" y="20" class="sans" font-size="11" font-weight="600" fill="#0F172A">Notes</text>
+    <rect x="140" y="4" width="68" height="24" rx="12" fill="#E2E8F0"/>
+    <text x="155" y="20" class="sans" font-size="11" font-weight="600" fill="#0F172A">Trends</text>
+    <rect x="160" y="0" width="54" height="32" fill="url(#edge-fade)"/>
+    <text x="226" y="20" class="sans" font-size="11" fill="#047857">Fades naturally</text>
+  </g>
+</svg>

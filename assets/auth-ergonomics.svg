@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="439" rx="16" fill="#F8FAFC" stroke="#CBD5E1"/>
+
+  <text x="28" y="36" class="sans" font-size="16" font-weight="700" fill="#0F172A">4. Auth &amp; Mobile Ergonomics — Built for One-Handed Thumb Reach</text>
+  <text x="28" y="56" class="sans" font-size="12.5" fill="#475569">Cut login/sign-up tabs, push primary actions into the bottom 100dvh thumb zone, and remember last used auth.</text>
+
+  <!-- LEFT CARD: BEFORE -->
+  <rect x="28" y="74" width="398" height="344" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="44" y="88" width="152" height="22" rx="6" fill="#FEE2E2"/>
+  <text x="54" y="103" class="sans" font-size="11" font-weight="700" fill="#B91C1C">BEFORE · High Friction</text>
+
+  <!-- Phone wireframe left -->
+  <rect x="44" y="122" width="176" height="280" rx="24" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+  <!-- Segmented tabs (crossed out) -->
+  <rect x="58" y="142" width="148" height="26" rx="8" fill="#E2E8F0"/>
+  <rect x="61" y="145" width="70" height="20" rx="6" fill="#FFFFFF"/>
+  <text x="77" y="159" class="sans" font-size="10" font-weight="700" fill="#0F172A">Log In</text>
+  <text x="148" y="159" class="sans" font-size="10" fill="#64748B">Sign Up</text>
+  <line x1="60" y1="155" x2="204" y2="155" stroke="#DC2626" stroke-width="2"/>
+
+  <!-- Cheesy filler text block -->
+  <rect x="58" y="178" width="148" height="32" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="66" y="192" class="sans" font-size="9" fill="#991B1B">"Welcome back to your</text>
+  <text x="66" y="203" class="sans" font-size="9" fill="#991B1B">all-in-one workspace!"</text>
+
+  <!-- Tall Email / Password form at top (out of thumb reach) -->
+  <rect x="58" y="220" width="148" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="66" y="236" class="sans" font-size="9.5" fill="#94A3B8">Email address</text>
+  <rect x="58" y="250" width="148" height="24" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="66" y="266" class="sans" font-size="9.5" fill="#94A3B8">Password</text>
+  <rect x="58" y="280" width="148" height="26" rx="7" fill="#64748B"/>
+  <text x="115" y="297" class="sans" font-size="10" font-weight="600" fill="#FFFFFF">Submit</text>
+
+  <!-- Tiny social buttons buried below -->
+  <rect x="58" y="320" width="70" height="22" rx="6" fill="#E2E8F0"/>
+  <text x="78" y="335" class="sans" font-size="9.5" fill="#475569">Apple</text>
+  <rect x="136" y="320" width="70" height="22" rx="6" fill="#E2E8F0"/>
+  <text x="153" y="335" class="sans" font-size="9.5" fill="#475569">Google</text>
+
+  <!-- Left callouts -->
+  <g transform="translate(234, 138)">
+    <text x="0" y="16" class="sans" font-size="11.5" font-weight="700" fill="#B91C1C">1. Tab friction</text>
+    <text x="0" y="32" class="sans" font-size="11" fill="#475569">Users guess if they</text>
+    <text x="0" y="46" class="sans" font-size="11" fill="#475569">already have an account.</text>
+
+    <text x="0" y="80" class="sans" font-size="11.5" font-weight="700" fill="#B91C1C">2. Container clutter</text>
+    <text x="0" y="96" class="sans" font-size="11" fill="#475569">Filler copy steals space</text>
+    <text x="0" y="110" class="sans" font-size="11" fill="#475569">from real artwork.</text>
+
+    <text x="0" y="144" class="sans" font-size="11.5" font-weight="700" fill="#B91C1C">3. Hard thumb stretch</text>
+    <text x="0" y="160" class="sans" font-size="11" fill="#475569">Primary inputs sit high,</text>
+    <text x="0" y="174" class="sans" font-size="11" fill="#475569">social auth is hidden low.</text>
+  </g>
+
+  <!-- RIGHT CARD: AFTER -->
+  <rect x="454" y="74" width="398" height="344" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="470" y="88" width="144" height="22" rx="6" fill="#D1FAE5"/>
+  <text x="480" y="103" class="sans" font-size="11" font-weight="700" fill="#047857">AFTER · Thumb-Ready</text>
+
+  <!-- Phone wireframe right -->
+  <rect x="470" y="122" width="176" height="280" rx="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+
+  <!-- Calm upper artwork zone -->
+  <rect x="484" y="138" width="148" height="90" rx="14" fill="#E2E8F0"/>
+  <circle cx="558" cy="176" r="20" fill="#CBD5E1"/>
+  <path d="M 500 220 Q 540 188 574 206 T 624 198 L 624 224 L 500 224 Z" fill="#94A3B8"/>
+  <text x="518" y="154" class="sans" font-size="9.5" font-weight="600" fill="#475569">Real artwork space</text>
+
+  <!-- Thumb reach highlight zone -->
+  <rect x="480" y="238" width="156" height="154" rx="14" fill="#ECFDF5" stroke="#6EE7B7" stroke-dasharray="3 2"/>
+
+  <!-- Primary Apple button + Last used badge -->
+  <rect x="488" y="250" width="140" height="32" rx="10" fill="#0F172A"/>
+  <text x="498" y="270" class="sans" font-size="10" font-weight="600" fill="#FFFFFF">Apple</text>
+  <rect x="562" y="257" width="58" height="18" rx="9" fill="#10B981"/>
+  <text x="569" y="269" class="sans" font-size="8.5" font-weight="700" fill="#052E16">Last used</text>
+
+  <!-- Google button -->
+  <rect x="488" y="288" width="140" height="32" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="512" y="308" class="sans" font-size="10" font-weight="600" fill="#0F172A">Continue with Google</text>
+
+  <!-- Collapsed Email button -->
+  <rect x="488" y="326" width="140" height="28" rx="9" fill="#E2E8F0"/>
+  <text x="514" y="344" class="sans" font-size="9.5" font-weight="600" fill="#334155">Continue with Email</text>
+
+  <!-- Bottom Terms & Privacy -->
+  <text x="514" y="376" class="sans" font-size="9" fill="#64748B">Terms · Privacy Policy</text>
+
+  <!-- Right callouts -->
+  <g transform="translate(660, 138)">
+    <text x="0" y="16" class="sans" font-size="11.5" font-weight="700" fill="#047857">1. Artwork leads</text>
+    <text x="0" y="32" class="sans" font-size="11" fill="#475569">No login/signup tabs,</text>
+    <text x="0" y="46" class="sans" font-size="11" fill="#475569">no cheesy filler copy.</text>
+
+    <text x="0" y="84" class="sans" font-size="11.5" font-weight="700" fill="#047857">2. Thumb reach zone</text>
+    <text x="0" y="100" class="sans" font-size="11" fill="#475569">Social buttons anchored</text>
+    <text x="0" y="114" class="sans" font-size="11" fill="#475569">in bottom 100dvh safe area.</text>
+
+    <text x="0" y="148" class="sans" font-size="11.5" font-weight="700" fill="#047857">3. Memory &amp; tap hygiene</text>
+    <text x="0" y="164" class="sans" font-size="11" fill="#475569">"Last used" badge, email</text>
+    <text x="0" y="178" class="sans" font-size="11" fill="#475569">collapsed, ≥44px targets,</text>
+    <text x="0" y="192" class="sans" font-size="11" fill="#475569">≥16px inputs, bottom Terms.</text>
+  </g>
+</svg>
