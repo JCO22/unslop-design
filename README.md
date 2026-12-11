@@ -1,94 +1,114 @@
 # Unslop Design
 
-A shareable, brand-agnostic UI craft skill and guide for developers and AI
-coding agents.
+Make AI-built apps and websites look hand-crafted instead of generic templates.
 
-It teaches **geometry, color optics, restrained motion, mobile ergonomics, and
-frictionless auth** without imposing any color palette, font stack, or visual
-style—so a playful storybook product and a minimal developer tool keep their own
-identity while feeling hand-built instead of AI-generated.
+Drop this skill into your coding agent to enforce **concentric geometry, OKLCH
+color optics, gentle dark mode, restrained ~200ms motion, native mobile feel,
+and thumb-reachable auth**—without ever prescribing colors, fonts, or layouts.
 
-> *The diagrams below use neutral wireframes on purpose—every rule adapts to your product's own palette, typography, and personality.*
+![Before and After comparison of unslop-design improvements](assets/hero-before-after.png)
+
+> **Zero aesthetic lock-in:** The screenshots in this README use neutral demo UI
+> purely to show the mechanics. Whether your product is playful and illustrated
+> or stark and editorial, the skill preserves *your* brand voice and palette.
 
 ---
 
-## At a Glance: AI Slop vs. Unslop
+## What Changes at a Glance
 
 | Area | Typical AI Default | With `unslop-design` |
 | :--- | :--- | :--- |
-| **Nested corners** | Copies outer radius onto inner buttons (`12px` inside `12px`) | 3-step concentric math (`outer - border - padding`, floored at `0.5x`) |
-| **Colors & gradients** | Solid hex borders & sRGB gradients that turn grey in the middle | Alpha borders (`color-mix`) & `linear-gradient(in oklch, ...)` |
-| **Dark mode** | Heavy black drop shadows that disappear on dark surfaces | Stepped surface lightness + subtle alpha hairlines |
-| **Icons & scroll edges** | Thin `1px` icons next to heavy text; hard rectangular scroll cuts | Stroke weight matched to text weight; CSS `mask-image` edge fade |
-| **Motion** | Instant state snaps, slow fades, or over-animated noise | ~200ms interruptible GPU springs, skeletons, & battery gating |
-| **Auth & mobile** | `Log In / Sign Up` tabs, top email forms, `100vh` Safari clipping | Artwork up top, social auth in bottom `100dvh` thumb zone, `"Last used"` badge |
+| **Nested corners** | Copies outer radius onto inner cards (`22px` inside `22px`) | 3-step concentric math (`outer - border - padding`, `>= 0.5x` floor) |
+| **Color & dark mode** | Muddy sRGB gradients; harsh white-on-black glare + invisible shadows | `in oklch` gradients; stepped lighter surfaces + softened ink contrast |
+| **Icons & scroll edges** | Thin `1px` strokes next to heavy titles; abrupt horizontal cuts | Stroke weight matched to heading weight; CSS `mask-image` edge fade |
+| **Clutter & navigation** | Emoji bullets, cheesy filler text, duplicate *"View all →"* links | Real artwork, calm copy, and one clear path per destination |
+| **Motion & state swaps** | Instant snaps, spinners, hard card unmounts, or over-animated noise | ~200ms interruptible GPU springs, in-place morphs, and skeletons |
+| **Auth & mobile polish** | `Log In / Sign Up` tabs, top inputs, `100vh` clipping, selectable labels | `100dvh` bottom thumb zone, `"Last used"` badge, `theme-color`, `overscroll: contain` |
 
 ---
 
-## Visual Guide: What the Skill Changes
+## Visual Breakdown
 
-### 1. Concentric Geometry (`SKILL.md` Phase 2.1)
+### 1. Concentric Corners That Never Pinch
 
-Nested rounded boxes should share the same corner circle center so the gap stays
-uniform around the bend instead of swelling diagonally—subtracting both
-`padding` and `border`, flooring at half the outer radius, and easing back to a
-child's natural radius at wide offsets.
+When a card and its inner button share the same radius, the side gap looks tight
+while the diagonal corner swells apart. Subtracting both `border` and `padding`
+shares one circle center around the bend, while the Step 3 floor keeps large
+containers from collapsing down to `0px`.
 
-![Concentric border radius before and after diagram](assets/concentric-radius.svg)
+![Real CSS concentric border radius comparison](assets/concentric-radius.png)
 
-### 2. Color Optics, Dark Elevation & Edge Masks (`SKILL.md` Phase 2.2–2.6)
+*See `SKILL.md` Phase 2.1 and `concentricRadius()` in [`references/patterns.md`](references/patterns.md).*
 
-Fixes four subtle optical flaws that immediately expose AI-generated UI: muddy
-sRGB gradient midpoints, flat dark-mode shadows, fragile hairline icons next to
-heavy headings, and hard-clipped horizontal chip rows.
+---
 
-![Optics, dark mode depth, stroke parity, and edge fade mask diagram](assets/optics-and-depth.svg)
+### 2. Perceptual Color Math, Gentle Dark Mode & Optical Parity
 
-### 3. Restrained, ~200ms Motion (`SKILL.md` Phase 3)
+Four small optical details instantly separate human-crafted software from raw
+AI output: interpolating gradients `in oklch`, elevating dark cards with lighter
+surfaces and softened ink instead of invisible black shadows, matching icon
+stroke thickness to adjacent text, and fading horizontal chip strips cleanly.
 
-Keeps routine transitions crisp (~180–220ms), compositor-only (`transform`,
-`opacity`, `clip-path`), and interruptible mid-gesture—with an explicit
-**anti-motion-slop guardrail** so agents never dump all 13 micro-interactions
-onto one screen.
+![Browser-rendered OKLCH gradients, dark elevation, icon strokes, and edge masks](assets/optics-and-darkmode.png)
 
-![Motion choreography timing and micro-interaction examples](assets/motion-choreography.svg)
+*See `SKILL.md` Phase 2.2–2.6 and Sections 2–3 in [`references/patterns.md`](references/patterns.md).*
 
-### 4. Thumb-Reachable Auth & Mobile Ergonomics (`SKILL.md` Phase 2.7 & Phase 4)
+---
 
-Eliminates Login/Sign-Up mode-switching tabs and cheesy container filler, lifts
-controls into the bottom `100dvh` thumb zone with `>=44px` tap targets and
-`>=16px` inputs, keeps legal links tucked cleanly underneath, and surfaces a
-**"Last used"** badge.
+### 3. Restrained ~200ms Motion & In-Place State Morphing
 
-![Before and after thumb-reachable sign-in wireframe comparison](assets/auth-ergonomics.svg)
+Good motion feels light, physical, and interruptible (~180–220ms on
+GPU-composited `transform`, `opacity`, and `clip-path`), morphing shared
+containers in place instead of snapping DOM blocks—while strictly guarding
+against **motion slop** (never stacking every trick onto one screen).
 
-### 5. App Store & Showcase Visuals *(Optional — `SKILL.md` Phase 5)*
+![Restrained ~200ms motion rhythm and five micro-interaction patterns](assets/motion-and-states.png)
 
-When creating launch graphics or store screenshots: swap stock gradients for
-your real brand color, trim paragraphs to 3–6 benefit words, lead with your
-strongest screen + rating proof, angle device frames dynamically, and run a
-continuous visual across adjacent frames.
+*See `SKILL.md` Phase 3 (plus all 13 micro-interactions and battery gating) and Sections 5–10 & 12 in [`references/patterns.md`](references/patterns.md).*
+
+---
+
+### 4. Frictionless Auth, Progressive Disclosure & Native Feel
+
+Cut login/sign-up mode-switching tabs, keep walls of help or legal text tucked
+cleanly behind links/sheets, anchor primary social buttons in one-handed
+`100dvh` thumb reach with a `"Last used"` badge, and add native mobile details
+(`theme-color` sync, `user-select: none` on controls, `overscroll-behavior: contain`
+inside sheets, `>=44px` tap targets, and `>=16px` inputs).
+
+![Side-by-side mobile wireframe of high-friction vs thumb-reachable auth](assets/auth-and-mobile.png)
+
+*See `SKILL.md` Phase 2.7 & Phase 4, and Sections 4 & 11 in [`references/patterns.md`](references/patterns.md).*
+
+---
+
+### 5. App Store & Launch Showcase *(Optional)*
+
+Only when designing store screenshots or promo graphics: swap generic stock
+gradients for your real brand colors, trim paragraphs to 3–6 benefit words,
+lead with your strongest screen and rating proof, angle device frames
+dynamically, and run a continuous visual across adjacent frames.
 
 ---
 
 ## What's Inside
 
-- [`SKILL.md`](SKILL.md) — Core 5-phase workflow, the 13 micro-interactions
+- [`SKILL.md`](SKILL.md) — Core 5-phase craft workflow, the 13 micro-interactions
   (with anti-motion-slop guardrails), common mistakes, and a 10-point craft audit.
 - [`references/patterns.md`](references/patterns.md) — Copy-pasteable CSS, React
   (`motion/react`), and SwiftUI code snippets (`concentricRadius()`, `OKLCH`
-  gradients, `.scroll-fade-x`, `100dvh`, odometer counter, blurred icon morph,
-  Undo rows, thumb-reach Sign-In).
+  gradients, `.scroll-fade-x`, `100dvh`, native polish, odometer counter,
+  blurred icon morph, Undo rows, state morph card, thumb-reach Sign-In).
 - [`references/resources.md`](references/resources.md) — Recommended UI/motion
   libraries, craft guides, real-world design galleries, and live-doc lookup
   steps for newer web/iOS APIs.
-- [`assets/`](assets/) — The four neutral Before/After diagrams shown above.
+- [`assets/`](assets/) — High-DPI browser-rendered visual comparisons shown above.
 
 ---
 
 ## Install or Share
 
-Clone directly or copy the folder into your coding agent's skills directory:
+Clone directly or copy this folder into your coding agent's skills directory:
 
 ```bash
 git clone https://github.com/JCO22/unslop-design.git
@@ -107,6 +127,6 @@ git clone https://github.com/JCO22/unslop-design.git
 
 ## Example Prompts
 
-- *"Audit this screen with `unslop-design`: keep our brand colors and fonts, fix nested corner radii, dark-mode contrast, and touch tap targets."*
-- *"Refactor our Sign-In page using `unslop-design`—remove Login/Sign-Up tabs, push controls into thumb reach, and add a Last Used badge."*
-- *"Add tactile press, sliding tabs, and Undo restoration to this list following `unslop-design`, without turning it into motion slop."*
+- *"Audit this screen with `unslop-design`: keep our brand colors and fonts, fix nested corner radii, dark-mode contrast, duplicate nav links, and touch tap targets."*
+- *"Refactor our Sign-In page using `unslop-design`—remove Login/Sign-Up tabs, push controls into thumb reach, move long legal copy to a link/sheet, and add a Last Used badge."*
+- *"Add tactile press, sliding tabs, in-place state morphing, and Undo restoration to this view following `unslop-design`, without turning it into motion slop."*

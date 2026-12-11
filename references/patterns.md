@@ -77,10 +77,11 @@ Pure CSS for tight cards where `padding + border < 0.5 * outer`:
   border: 1px solid var(--border-subtle);
 }
 
-/* Dark theme: step surface lightness upward instead of heavy black shadows */
+/* Dark theme: step surface lightness upward and soften peak ink glare */
 [data-theme="dark"] .surface-card-elevated {
   background: var(--surface-elevated);
   border: 1px solid var(--border-strong);
+  color: color-mix(in oklch, var(--fg) 88%, var(--bg));
 }
 
 /* Vivid gradient interpolation in OKLCH with safe sRGB fallback */
@@ -138,8 +139,19 @@ Pure CSS for tight cards where `padding + border < 0.5 * outer`:
   min-width: 44px;
   min-height: 44px;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Prevent scroll inside modals/sheets from pulling the page behind them */
+.modal-sheet-scroll {
+  overscroll-behavior: contain;
+}
+
+/* Keep the mobile browser status bar matched to active surface color */
+/* Call whenever light/dark theme or screen surface changes:
+   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bgColor); */
 
 /* Prevent iOS Safari zoom on input focus */
 input,
@@ -471,6 +483,43 @@ export function AuthScreen({
         <footer className="pt-2 text-center text-xs">{legalFooter}</footer>
       </section>
     </main>
+  );
+}
+```
+
+## 12. In-Place State Morph Card
+
+Keep the outer shell mounted and animate shared layout bounds so flipping
+between two primary states feels seamless instead of snapping.
+
+```tsx
+import { AnimatePresence, motion } from "motion/react";
+
+export function StateMorphCard({
+  stateKey,
+  children,
+}: {
+  stateKey: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <motion.section
+      layout
+      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+      className="surface-card overflow-hidden"
+    >
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={stateKey}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.div>
+      </AnimatePresence>
+    </motion.section>
   );
 }
 ```

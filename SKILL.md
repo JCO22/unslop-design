@@ -31,14 +31,18 @@ Read the companion files on demand when implementing or researching:
 
 Follow these five phases in order whenever building or refining a UI.
 
-### 1. Preserve Brand Voice First
+### 1. Preserve Brand Voice & Kill Clutter
 
 - Keep the product's actual palette, typography, illustration/photography, and
   tone intact. Never bleach a distinctive interface into generic beige or grey
   SaaS minimalism to make it look "clean."
-- Remove filler marketing copy inside functional containers ("Welcome back to
-  your all-in-one workspace!"); replace clutter with real artwork or breathing
-  room.
+- **Kill Duplicate Navigation**: Keep one clear path per destination—remove
+  redundant *"View all →"* or *"Open X"* links that duplicate a visible tab bar
+  or navigation item.
+- **Reject Generic AI Crutches**: Avoid repeating identical card/pill badge
+  templates everywhere, emoji-bullet feature lists in product UI, and robotic
+  filler copy ("Welcome back to your all-in-one workspace!")—replace clutter
+  with real artwork or breathing room.
 
 ### 2. Geometry, Optics & Touch Hygiene
 
@@ -61,18 +65,25 @@ viewport:
 3. **OKLCH Colors & Gradients**: Author palettes and gradients in `oklch(...)`
    and interpolate with `linear-gradient(in oklch, ...)` (behind `@supports`) so
    gradients never turn muddy grey in the middle.
-4. **Dark-Mode Surface Elevation**: Drop shadows barely read on dark surfaces.
-   Separate layers with slightly lighter elevated surfaces (`var(--surface)`)
-   plus hairline alpha borders instead of heavy black shadows.
+4. **Dark-Mode Elevation & Gentle Contrast**: Drop shadows barely read on dark
+   surfaces. Separate layers with slightly lighter elevated surfaces (`var(--surface)`)
+   plus hairline alpha borders instead of heavy black shadows, and soften peak
+   text contrast (`color-mix` off-white ink + calmer accent chroma) so pure
+   white on pure black never causes low-light glare/halation.
 5. **Icon Stroke-Weight Parity**: An ultra-thin icon looks sloppy next to heavy
    text—match icon stroke width (`strokeWidth` / optical weight) to adjacent
    heading or label font weight.
 6. **Edge-Fade Scroll Masks**: Fade horizontal carousels and chip rows at their
    scroll edges with a CSS `mask-image` instead of hard rectangular clipping.
-7. **Mobile Viewport & Touch Hygiene**:
+7. **Mobile Viewport & Native Touch Hygiene**:
    - Size full-screen views with `100dvh` (not `100vh`) so mobile browser chrome
      never crops bottom actions; pad edges with `env(safe-area-inset-*)`.
-   - Keep interactive tap targets at least `44x44px`.
+   - Sync `<meta name="theme-color">` with the active light/dark surface so the
+     mobile status bar matches the header seamlessly.
+   - Keep interactive tap targets at least `44x44px`, set `user-select: none` on
+     buttons/tabs so long-presses never highlight label text, and set
+     `overscroll-behavior: contain` on scrollable sheets/drawers so scrolling
+     never triggers browser pull-to-refresh behind them.
    - Keep text inputs at `font-size: max(16px, 1rem)` to prevent iOS Safari
      auto-zoom on focus.
    - Wrap desktop-only hover effects in `@media (hover: hover) and (pointer: fine)`
@@ -93,6 +104,10 @@ viewport:
   of a second (`180-220ms`), animating only GPU-composited properties
   (`transform`, `opacity`, `clip-path`). Never animate layout geometry (`width`,
   `height`, `top`, `left`) directly when a transform/FLIP transition can do it.
+- **In-Place State Morphing**: When a core card or view flips states (idle ↔
+  active, empty ↔ populated, light ↔ dark), crossfade or morph shared
+  containers in place (`layout` / `layoutId`) instead of abruptly swapping
+  unmounted DOM blocks that make the screen jump.
 - **One Earned Celebration**: Reserve your largest expressive animation for the
   product's true core milestone—never celebrate mundane "Saved" events.
 - **Skeleton Loaders Over Spinners**: Show softly pulsing structural outlines
@@ -128,9 +143,11 @@ viewport:
   button until tapped.
 - **Bottom Thumb Reach**: Anchor primary buttons at the bottom of the screen
   (`margin-top: auto`) while keeping the upper canvas calm for real artwork.
-- **Clean Compliance & Memory**: Keep Terms/Privacy links (and explicit
-  clickwrap consent if required) unobtrusively at the bottom; surface a subtle
-  **"Last used"** badge on the previously used auth method.
+- **Clean Compliance & Progressive Disclosure**: Keep primary screens calm;
+  tuck walls of help, settings prose, or legal documentation behind clean
+  sheets or dedicated links, keeping required signup consent compact at the
+  point of decision. Surface a subtle **"Last used"** badge on the previously
+  used auth method.
 - **Instant Reversible Actions**: Any one-tap timer, status toggle, or quick
   destructive action should expose an immediate **Cancel / Undo** affordance.
 
@@ -152,22 +169,24 @@ cards:*
    and bouncy entrances on every element turns UI into visual noise.
 2. **Broken Concentric Math**: Forgetting `border-width` in `outer - border - padding`
    or letting inner corners collapse all the way to sharp `0px`.
-3. **Multiply in Dark Mode**: Leaving `mix-blend-mode: multiply` active on dark
-   surfaces makes white-backed images vanish or muddy instead of isolating cleanly.
-4. **Touch Hover Traps**: Attaching hover transforms/spotlights without
-   `@media (hover: hover) and (pointer: fine)`, causing stuck states on mobile.
+3. **Dark-Mode Glare & Multiply Traps**: Using harsh pure-white ink on pure-black
+   surfaces, heavy dark drop shadows, or `mix-blend-mode: multiply` on dark themes
+   causes eye strain and breaks cutout images.
+4. **Touch Hover & Duplicate Chrome Traps**: Attaching hover transforms without
+   `@media (hover: hover) and (pointer: fine)`, leaving duplicate *"View all →"*
+   links alongside visible tabs, or hard-swapping state cards so layouts jump.
 5. **Guessing New APIs**: Inventing outdated CSS/Motion syntax from memory
    instead of checking `package.json` and the doc sources in [references/resources.md](references/resources.md).
 
 ## Pre-Ship 10-Point Craft Audit
 
-- [ ] Brand palette, typography, and personality remain untouched by generic minimalism.
+- [ ] Duplicate navigation links, emoji-bullet crutches, and hard state-card swaps are eliminated.
 - [ ] Nested corners obey 3-step concentric math (`outer - border - padding`, `>= 0.5 * outer`).
 - [ ] Borders use perceptual alpha (`color-mix` in OKLCH) and gradients interpolate `in oklch`.
-- [ ] Dark surfaces separate layers via lightness elevation + hairline edges (not muddy shadows).
+- [ ] Dark surfaces use stepped lightness, softened ink contrast, and hairline edges (not muddy shadows).
 - [ ] Icon stroke weights visually match adjacent text weights.
 - [ ] Horizontal scrollers fade at edges via `mask-image`; light-bg cutouts handle dark mode cleanly.
-- [ ] Viewports use `100dvh`, respect `safe-area-inset-*`, keep `>=44px` targets and `>=16px` inputs.
+- [ ] Viewports use `100dvh`, synced `theme-color`, `safe-area-inset-*`, `>=44px` non-selectable targets, `overscroll-behavior: contain` sheets, and `>=16px` inputs.
 - [ ] Routine motion sits around `~200ms`, stays compositor-only, and stays interruptible.
 - [ ] Pointer effects require `(hover: hover) and (pointer: fine)`; ambient effects pause for reduced-motion / low-power / hidden tabs.
-- [ ] Auth eliminates tabs, anchors actions in thumb reach, marks `"Last used"`, and high-frequency actions support Cancel/Undo.
+- [ ] Auth removes tabs, anchors actions in thumb reach, marks `"Last used"`, tucks dense legal/help behind links/sheets, and quick actions support Cancel/Undo.
