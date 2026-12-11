@@ -1,0 +1,173 @@
+---
+name: unslop-design
+description: >-
+  Eliminate generic "AI slop" across web and mobile UI by enforcing concentric
+  geometry, OKLCH optics, restrained ~200ms interruptible motion, touch-safe
+  ergonomics, thumb-reachable auth, and store showcase craft. Use when building,
+  polishing, redesigning, or auditing interfaces, components, animations, or
+  App Store visuals. Do not use to invent a brand color palette, choose fonts,
+  or override an existing design system's visual identity.
+---
+
+# Unslop Design
+
+## Overview
+
+Universal, brand-agnostic UI craft rules for shipping software that feels
+hand-built rather than templated. Every rule works with **any** color palette,
+typeface, or visual personality—from playful and storybook-warm to stark and
+editorial—with zero aesthetic lock-in.
+
+## Reference Map
+
+Read the companion files on demand when implementing or researching:
+
+| File | When to read |
+| :--- | :--- |
+| [references/patterns.md](references/patterns.md) | Copy-pasteable CSS, React (`motion/react`), and SwiftUI implementations for every rule below. |
+| [references/resources.md](references/resources.md) | Recommended primitives/libraries, craft essays, inspiration galleries, and live-doc lookup workflow for newer APIs. |
+
+## Workflow
+
+Follow these five phases in order whenever building or refining a UI.
+
+### 1. Preserve Brand Voice First
+
+- Keep the product's actual palette, typography, illustration/photography, and
+  tone intact. Never bleach a distinctive interface into generic beige or grey
+  SaaS minimalism to make it look "clean."
+- Remove filler marketing copy inside functional containers ("Welcome back to
+  your all-in-one workspace!"); replace clutter with real artwork or breathing
+  room.
+
+### 2. Geometry, Optics & Touch Hygiene
+
+Apply these optical and mobile standards across every container, asset, and
+viewport:
+
+1. **Concentric Border Radius (3-Step Rule)**: Nested rounded boxes must share
+   the same corner center so the gap stays uniform around the bend instead of
+   widening diagonally.
+   - **Step 1**: `inner = outer - padding` (e.g., `12 - 4 = 8px`).
+   - **Step 2**: Subtract any outer border too: `inner = outer - border - padding`
+     (e.g., `12 - 1 - 4 = 7px`).
+   - **Step 3**: For larger offsets, never clamp below half the outer radius
+     (`0.5 * outer`, e.g., `6px` for a `12px` card). Once offset exceeds
+     `outer`, ease smoothly back toward the child's natural radius by
+     `2 * outer`. See `concentricRadius()` in [references/patterns.md](references/patterns.md).
+2. **Alpha Borders Over Solid Borders**: Use `color-mix(in oklch, var(--fg) 12%, transparent)`
+   (or subtle foreground-tinted alpha) so strokes blend cleanly over any tint,
+   photo, or elevation step.
+3. **OKLCH Colors & Gradients**: Author palettes and gradients in `oklch(...)`
+   and interpolate with `linear-gradient(in oklch, ...)` (behind `@supports`) so
+   gradients never turn muddy grey in the middle.
+4. **Dark-Mode Surface Elevation**: Drop shadows barely read on dark surfaces.
+   Separate layers with slightly lighter elevated surfaces (`var(--surface)`)
+   plus hairline alpha borders instead of heavy black shadows.
+5. **Icon Stroke-Weight Parity**: An ultra-thin icon looks sloppy next to heavy
+   text—match icon stroke width (`strokeWidth` / optical weight) to adjacent
+   heading or label font weight.
+6. **Edge-Fade Scroll Masks**: Fade horizontal carousels and chip rows at their
+   scroll edges with a CSS `mask-image` instead of hard rectangular clipping.
+7. **Mobile Viewport & Touch Hygiene**:
+   - Size full-screen views with `100dvh` (not `100vh`) so mobile browser chrome
+     never crops bottom actions; pad edges with `env(safe-area-inset-*)`.
+   - Keep interactive tap targets at least `44x44px`.
+   - Keep text inputs at `font-size: max(16px, 1rem)` to prevent iOS Safari
+     auto-zoom on focus.
+   - Wrap desktop-only hover effects in `@media (hover: hover) and (pointer: fine)`
+     so taps never leave sticky hover states on touchscreens.
+8. **White-Background Cutouts (Light Surfaces Only)**: Use `mix-blend-mode: multiply`
+   so white studio backgrounds vanish on bright/light surfaces. **Dark-mode
+   caveat**: `multiply` darkens or disappears on dark backgrounds—use a true
+   transparent PNG/WebP/SVG cutout on dark themes.
+
+### 3. Choreograph Motion with Restraint
+
+> [!IMPORTANT] **Anti-Motion-Slop Rule:** Never stack all 13 micro-interactions
+> onto one screen. Default to **tactile press + sliding tab indicator +
+> interruptible transitions**; only add spotlight, magnetic pull, or animated
+> sorting where the specific interaction genuinely earns it.
+
+- **Pacing & Compositor Budget**: Keep routine UI transitions around a fifth
+  of a second (`180-220ms`), animating only GPU-composited properties
+  (`transform`, `opacity`, `clip-path`). Never animate layout geometry (`width`,
+  `height`, `top`, `left`) directly when a transform/FLIP transition can do it.
+- **One Earned Celebration**: Reserve your largest expressive animation for the
+  product's true core milestone—never celebrate mundane "Saved" events.
+- **Skeleton Loaders Over Spinners**: Show softly pulsing structural outlines
+  matching final layout positions so waiting feels anchored and fast.
+- **Battery & Accessibility Gating**: Pause slow ambient shaders/backgrounds on
+  `prefers-reduced-motion: reduce`, hidden browser tabs (`document.visibilityState`),
+  and OS Low Power Mode (`isLowPowerModeEnabled` on Apple platforms).
+
+#### The 13 Micro-Interactions (Use Selectively)
+
+| # | Interaction | Craft Rule & Guardrail |
+| :--- | :--- | :--- |
+| 1 | **Button press** | Subtle scale down (`~0.97`) and spring back on release. |
+| 2 | **Tab indicator** | Slide active pill/underline across tabs (`layoutId` / `matchedGeometryEffect`). |
+| 3 | **Number counter** | Roll digits smoothly on change (right-aligned slot keys + `tabular-nums`). |
+| 4 | **Expanding cards** | Morph card open from its in-place bounds rather than teleporting a modal. |
+| 5 | **Magnetic buttons** | Subtle lean toward cursor—**desktop fine pointer (`hover: hover`) only**. |
+| 6 | **Pointer spotlight** | Soft radial highlight under cursor—**desktop fine pointer only**. |
+| 7 | **Icon morphing** | Crossfade icon swaps with ~150ms fade, subtle scale, and `2px` blur. |
+| 8 | **Expanding buttons** | Reveal secondary label only when active/focused or contextually needed. |
+| 9 | **Slide direction** | Forward pushes from right; back returns from left. |
+| 10 | **Animated sorting** | Animate row reordering with FLIP / `layout` so users track movement. |
+| 11 | **Drag and drop** | Displace sibling items live while dragging rather than snapping on drop. |
+| 12 | **Interruptible motion** | Mid-gesture reversal redirects immediately via velocity-preserving springs. |
+| 13 | **Animated undo** | Show deleted item exit cleanly and restore into its exact spot on Undo. |
+
+### 4. Frictionless Auth & High-Frequency Flows
+
+- **Delete Login / Sign-Up Tabs**: One smart entry flow eliminates mode-switch
+  friction.
+- **Social Auth Primary, Email Collapsed**: Make Apple/Google (or primary
+  passkey/OAuth) prominent buttons; tuck email/password behind one secondary
+  button until tapped.
+- **Bottom Thumb Reach**: Anchor primary buttons at the bottom of the screen
+  (`margin-top: auto`) while keeping the upper canvas calm for real artwork.
+- **Clean Compliance & Memory**: Keep Terms/Privacy links (and explicit
+  clickwrap consent if required) unobtrusively at the bottom; surface a subtle
+  **"Last used"** badge on the previously used auth method.
+- **Instant Reversible Actions**: Any one-tap timer, status toggle, or quick
+  destructive action should expose an immediate **Cancel / Undo** affordance.
+
+### 5. App Store & Showcase Visuals *(Optional)*
+
+*Apply only when designing app store screenshots, feature graphics, or launch
+cards:*
+
+- Replace generic stock gradients with your real brand surface/color system.
+- Cut multi-line paragraphs to 3–6 punchy benefit words per screen.
+- Lead with your strongest screen and problem-solving outcome (plus a real high
+  rating badge if earned).
+- Angle and layer device frames dynamically with a continuous visual thread
+  flowing across adjacent frames.
+
+## Common Mistakes
+
+1. **Motion Slop**: Enabling cursor spotlights, magnetic pull, odometer rolls,
+   and bouncy entrances on every element turns UI into visual noise.
+2. **Broken Concentric Math**: Forgetting `border-width` in `outer - border - padding`
+   or letting inner corners collapse all the way to sharp `0px`.
+3. **Multiply in Dark Mode**: Leaving `mix-blend-mode: multiply` active on dark
+   surfaces makes white-backed images vanish or muddy instead of isolating cleanly.
+4. **Touch Hover Traps**: Attaching hover transforms/spotlights without
+   `@media (hover: hover) and (pointer: fine)`, causing stuck states on mobile.
+5. **Guessing New APIs**: Inventing outdated CSS/Motion syntax from memory
+   instead of checking `package.json` and the doc sources in [references/resources.md](references/resources.md).
+
+## Pre-Ship 10-Point Craft Audit
+
+- [ ] Brand palette, typography, and personality remain untouched by generic minimalism.
+- [ ] Nested corners obey 3-step concentric math (`outer - border - padding`, `>= 0.5 * outer`).
+- [ ] Borders use perceptual alpha (`color-mix` in OKLCH) and gradients interpolate `in oklch`.
+- [ ] Dark surfaces separate layers via lightness elevation + hairline edges (not muddy shadows).
+- [ ] Icon stroke weights visually match adjacent text weights.
+- [ ] Horizontal scrollers fade at edges via `mask-image`; light-bg cutouts handle dark mode cleanly.
+- [ ] Viewports use `100dvh`, respect `safe-area-inset-*`, keep `>=44px` targets and `>=16px` inputs.
+- [ ] Routine motion sits around `~200ms`, stays compositor-only, and stays interruptible.
+- [ ] Pointer effects require `(hover: hover) and (pointer: fine)`; ambient effects pause for reduced-motion / low-power / hidden tabs.
+- [ ] Auth eliminates tabs, anchors actions in thumb reach, marks `"Last used"`, and high-frequency actions support Cancel/Undo.
